@@ -1,7 +1,16 @@
 <script>
+	import { onMount } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
+	import { announcePage, connectStudio } from '$lib/studio-bridge.js';
 	import '../app.css';
 	import Navbar from '$lib/components/Navbar.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+
+	// Core Labs Studio bridge (do not remove): when this site renders inside the
+	// Studio's preview frame, report the page being shown and support
+	// point-and-edit. Does nothing outside an iframe. See $lib/studio-bridge.js.
+	afterNavigate(announcePage);
+	onMount(connectStudio);
 	let { children } = $props();
 
 	$effect(() => {
