@@ -8,16 +8,18 @@
  *    tools open scoped to the page being looked at.
  * 2. What the person clicked, but only after the Studio turned point-and-edit
  *    on (`corelabs:pick`) and only for that one click (`corelabs:picked`): the
- *    visible text of the element, or an image's alt text. The Studio uses it
- *    to start a request like: On the home page, change "See my work" to ...
+ *    visible text of the element, or an image's alt text and address. The
+ *    Studio uses it to start a request like: On the home page, change "See my
+ *    work" to ..., or to offer a replacement photo.
  *
  * 3. What the person typed over a piece of text, when the Studio turned
  *    point-and-edit on with `edit: true` (`corelabs:edited`): the words before
  *    and after. The Studio saves that as a draft; nothing here saves anything.
  *
- * It also shows one piece of text in place of another when the Studio asks
- * (`corelabs:apply`), so a draft's edits can be seen on a page that was built
- * before them. Text is set as text, never as markup.
+ * It also shows one piece of text, or one picture, in place of another when
+ * the Studio asks (`corelabs:apply`), so a draft's edits can be seen on a page
+ * that was built before them. Text is set as text, never as markup; a picture
+ * is only ever a web address or a path on this site.
  *
  * Outside an iframe every function here does nothing. Messages are only
  * accepted from the embedding window, and what is sent is text a visitor can
@@ -36,6 +38,7 @@ const EDITING = 'data-corelabs-editing';
 const STYLE_ID = 'corelabs-pick-style';
 // Longer than this is a wall of copy: too much to quote back in a request.
 const MAX_TEXT = 300;
+const MAX_SRC = 500;
 
 const embedded = () => typeof window !== 'undefined' && window.parent !== window;
 
@@ -50,7 +53,14 @@ function tell(message) {
 
 /** Report the current page. Call it after every navigation. */
 export function announcePage() {
-	if (embedded()) tell({ type: PREVIEW_PATH, path: location.pathname, pick: true, edit: true });
+	if (embedded())
+		tell({
+			type: PREVIEW_PATH,
+			path: location.pathname,
+			pick: true,
+			edit: true,
+			image: true
+		});
 }
 
 /** @param {string|null|undefined} value */
@@ -115,14 +125,21 @@ function findText(text, tag = null, landmark = null) {
  * What a click on this node would start a request about, or null when it is
  * nothing a person could name (empty space, a whole section).
  * @param {EventTarget|null} node
- * @returns {{ element: Element, kind: 'text'|'image', text: string }|null}
+ * @returns {{ element: Element, kind: 'text'|'image', text: string, src?: string }|null}
  */
 function describe(node) {
 	if (!(node instanceof Element)) return null;
 	const image = node.closest('img, picture');
 	if (image) {
 		const img = image instanceof HTMLImageElement ? image : image.querySelector('img');
-		return { element: image, kind: 'image', text: (img?.alt || '').trim() };
+		return {
+			element: image,
+			kind: 'image',
+			text: (img?.alt || '').trim(),
+			// The address as the page wrote it, which is how the Studio finds the
+			// image in the site's files.
+			src: (img?.getAttribute('src') || '').slice(0, MAX_SRC)
+		};
 	}
 	// Only an element that holds words of its own: a heading, a paragraph, a
 	// button. The empty space of a section holds none, so it picks nothing.
@@ -253,7 +270,13 @@ export function connectStudio() {
 			const node = plainText(target.element);
 			if (node) return startEdit(target.element, node);
 		}
-		tell({ type: PICKED, kind: target.kind, text: target.text, path: location.pathname });
+		tell({
+			type: PICKED,
+			kind: target.kind,
+			text: target.text,
+			path: location.pathname,
+			...(target.src ? { src: target.src } : {})
+		});
 		setPicking(false);
 	};
 
@@ -301,6 +324,23 @@ export function connectStudio() {
 		}
 	}
 
+	/**
+	 * Show another picture in place of one on the page. Only a web address or a
+	 * path on this site is ever shown.
+	 * @param {string} find the image's address as the page wrote it
+	 * @param {string} replace
+	 */
+	function applyImage(find, replace) {
+		if (!find || !/^(https:\/\/|\/(?!\/))/.test(replace)) return;
+		for (const img of document.querySelectorAll('img')) {
+			if (img.getAttribute('src') !== find) continue;
+			for (const source of img.closest('picture')?.querySelectorAll('source') ?? [])
+				source.remove();
+			img.removeAttribute('srcset');
+			img.setAttribute('src', replace);
+		}
+	}
+
 	/** @param {MessageEvent} event */
 	const onMessage = (event) => {
 		if (event.source !== window.parent) return;
@@ -316,6 +356,10 @@ export function connectStudio() {
 					typeof data.tag === 'string' ? data.tag : null,
 					typeof data.landmark === 'string' ? data.landmark : null
 				);
+			}
+		} else if (data?.type === APPLY && data.kind === 'image') {
+			if (typeof data.find === 'string' && typeof data.replace === 'string') {
+				applyImage(data.find, data.replace);
 			}
 		}
 	};
