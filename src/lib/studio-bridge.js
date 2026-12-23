@@ -11,17 +11,28 @@
  *    visible text of the element, or an image's alt text. The Studio uses it
  *    to start a request like: On the home page, change "See my work" to ...
  *
+ * 3. What the person typed over a piece of text, when the Studio turned
+ *    point-and-edit on with `edit: true` (`corelabs:edited`): the words before
+ *    and after. The Studio saves that as a draft; nothing here saves anything.
+ *
+ * It also shows one piece of text in place of another when the Studio asks
+ * (`corelabs:apply`), so a draft's edits can be seen on a page that was built
+ * before them. Text is set as text, never as markup.
+ *
  * Outside an iframe every function here does nothing. Messages are only
  * accepted from the embedding window, and what is sent is text a visitor can
- * already read on the page.
+ * already read on the page or has just typed into it.
  */
 
 const PREVIEW_PATH = 'corelabs:preview-path';
 const PICK = 'corelabs:pick';
 const PICKED = 'corelabs:picked';
 const PICK_CANCELLED = 'corelabs:pick-cancelled';
+const EDITED = 'corelabs:edited';
+const APPLY = 'corelabs:apply';
 
 const MARK = 'data-corelabs-pick';
+const EDITING = 'data-corelabs-editing';
 const STYLE_ID = 'corelabs-pick-style';
 // Longer than this is a wall of copy: too much to quote back in a request.
 const MAX_TEXT = 300;
@@ -39,7 +50,65 @@ function tell(message) {
 
 /** Report the current page. Call it after every navigation. */
 export function announcePage() {
-	if (embedded()) tell({ type: PREVIEW_PATH, path: location.pathname, pick: true });
+	if (embedded()) tell({ type: PREVIEW_PATH, path: location.pathname, pick: true, edit: true });
+}
+
+/** @param {string|null|undefined} value */
+const oneLine = (value) => (value || '').replace(/\s+/g, ' ').trim();
+
+/**
+ * The text node to type over, when an element's words are one plain run of
+ * text: a heading, a button, a paragraph with no links or bold inside it.
+ * Anything richer is not edited in place; a click on it starts a request.
+ * @param {Element} element
+ * @returns {Text|null}
+ */
+function plainText(element) {
+	const texts = [...element.childNodes].filter(
+		(child) => child.nodeType === Node.TEXT_NODE && child.textContent?.trim()
+	);
+	if (texts.length !== 1) return null;
+	if ([...element.children].some((child) => child.textContent?.trim())) return null;
+	return /** @type {Text} */ (texts[0]);
+}
+
+/**
+ * Where a piece of text sits, so the same words in the page body and in the
+ * footer, or in a heading and in a sentence, can be told apart: the element's
+ * tag, and the headers, navs, footers and asides around it, outermost first
+ * ('' for none, 'footer nav' for a link in the footer's menu).
+ * @param {Element} element
+ */
+function whereIs(element) {
+	/** @type {string[]} */
+	const regions = [];
+	for (let node = element.parentElement; node; node = node.parentElement) {
+		const tag = node.tagName.toLowerCase();
+		if (['header', 'nav', 'footer', 'aside'].includes(tag)) regions.unshift(tag);
+	}
+	return { tag: element.tagName.toLowerCase(), landmark: regions.join(' ') };
+}
+
+/**
+ * Every plain piece of text on the page that reads `text`, optionally only
+ * those with a given tag and region (null for any).
+ * @param {string} text @param {string|null} [tag] @param {string|null} [landmark]
+ * @returns {Text[]}
+ */
+function findText(text, tag = null, landmark = null) {
+	/** @type {Text[]} */
+	const found = [];
+	if (!text || !document.body) return found;
+	const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+	for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+		const parent = node.parentElement;
+		if (!parent || oneLine(node.textContent) !== text || plainText(parent) !== node) continue;
+		const where = whereIs(parent);
+		if (tag !== null && where.tag !== tag) continue;
+		if (landmark !== null && where.landmark !== landmark) continue;
+		found.push(/** @type {Text} */ (node));
+	}
+	return found;
 }
 
 /**
@@ -77,8 +146,12 @@ export function connectStudio() {
 	if (!embedded()) return () => {};
 
 	let picking = false;
+	// Whether a click on plain text edits it in place (the Studio decides).
+	let editing = false;
 	/** @type {Element|null} */
 	let marked = null;
+	/** @type {{ element: HTMLElement, node: Text, raw: string, before: string, where: { tag: string, landmark: string, count: number }, stop: () => void }|null} */
+	let active = null;
 
 	/** @param {Element|null} element */
 	const mark = (element) => {
@@ -89,15 +162,97 @@ export function connectStudio() {
 	};
 
 	/** @param {MouseEvent} event */
-	const onOver = (event) => mark(describe(event.target)?.element ?? null);
+	const onOver = (event) => {
+		if (!active) mark(describe(event.target)?.element ?? null);
+	};
+
+	/**
+	 * Finish typing: keep the new words and tell the Studio, or put the old
+	 * ones back.
+	 * @param {boolean} keep
+	 */
+	function finishEdit(keep) {
+		if (!active) return;
+		const { element, node, raw, before, where, stop } = active;
+		active = null;
+		stop();
+		element.removeAttribute('contenteditable');
+		element.removeAttribute(EDITING);
+		const after = oneLine(element.textContent);
+		if (!keep || !after || after === before) {
+			if (node.isConnected) node.textContent = raw;
+			else element.textContent = raw;
+			return;
+		}
+		tell({ type: EDITED, kind: 'text', before, after, path: location.pathname, ...where });
+	}
+
+	/**
+	 * Let the person type over an element's text, in place.
+	 * @param {HTMLElement} element @param {Text} node
+	 */
+	function startEdit(element, node) {
+		finishEdit(true);
+		mark(null);
+		const raw = node.textContent || '';
+		const before = oneLine(raw);
+		const place = whereIs(element);
+		// Counted now, before typing changes what the page says.
+		const where = { ...place, count: findText(before, place.tag, place.landmark).length };
+
+		/** @param {KeyboardEvent} event */
+		const onEditKey = (event) => {
+			if (event.key === 'Enter' && !event.shiftKey) {
+				event.preventDefault();
+				finishEdit(true);
+				element.blur();
+			} else if (event.key === ' ' && element.closest('button, summary')) {
+				// A button reads Space as a press. Here it is a space.
+				event.preventDefault();
+				document.execCommand('insertText', false, ' ');
+			}
+		};
+		const onBlur = () => finishEdit(true);
+		element.addEventListener('keydown', onEditKey);
+		element.addEventListener('blur', onBlur);
+		active = {
+			element,
+			node,
+			raw,
+			before,
+			where,
+			stop: () => {
+				element.removeEventListener('keydown', onEditKey);
+				element.removeEventListener('blur', onBlur);
+			}
+		};
+
+		element.setAttribute('contenteditable', 'plaintext-only');
+		// Older browsers do not know plaintext-only and read it as off.
+		if (!element.isContentEditable) element.setAttribute('contenteditable', 'true');
+		element.setAttribute(EDITING, '');
+		element.focus();
+		const range = document.createRange();
+		range.selectNodeContents(node);
+		const selection = window.getSelection();
+		selection?.removeAllRanges();
+		selection?.addRange(range);
+	}
 
 	/** @param {MouseEvent} event */
 	const onClick = (event) => {
 		// While picking, a click chooses. It never follows a link or submits a form.
 		event.preventDefault();
 		event.stopPropagation();
+		// A click inside the text being typed over only moves the cursor.
+		if (active?.element.contains(/** @type {Node} */ (event.target))) return;
+		finishEdit(true);
 		const target = describe(event.target);
 		if (!target) return;
+		if (editing && target.kind === 'text' && target.element instanceof HTMLElement) {
+			const node = plainText(target.element);
+			if (node) return startEdit(target.element, node);
+		}
 		tell({ type: PICKED, kind: target.kind, text: target.text, path: location.pathname });
 		setPicking(false);
 	};
@@ -105,6 +260,8 @@ export function connectStudio() {
 	/** @param {KeyboardEvent} event */
 	const onKey = (event) => {
 		if (event.key !== 'Escape') return;
+		// The first Escape drops what is being typed; the next one stops editing.
+		if (active) return finishEdit(false);
 		setPicking(false);
 		tell({ type: PICK_CANCELLED });
 	};
@@ -120,18 +277,47 @@ export function connectStudio() {
 		if (on) {
 			const style = document.createElement('style');
 			style.id = STYLE_ID;
-			style.textContent = `[${MARK}]{outline:2px solid #7c3aed!important;outline-offset:2px!important;cursor:pointer!important}`;
+			style.textContent =
+				`[${MARK}]{outline:2px solid #7c3aed!important;outline-offset:2px!important;cursor:pointer!important}` +
+				`[${EDITING}]{outline:2px solid #7c3aed!important;outline-offset:2px!important;cursor:text!important}`;
 			document.head.append(style);
 		} else {
+			finishEdit(true);
 			mark(null);
 			document.getElementById(STYLE_ID)?.remove();
 		}
 	}
 
+	/**
+	 * Show one piece of plain text in place of another: everywhere it appears,
+	 * or only in the kind of element and region the Studio names.
+	 * @param {string} find @param {string} replace
+	 * @param {string|null} tag @param {string|null} landmark
+	 */
+	function applyText(find, replace, tag, landmark) {
+		if (!replace) return;
+		for (const node of findText(find, tag, landmark)) {
+			if (node.parentElement !== active?.element) node.textContent = replace;
+		}
+	}
+
 	/** @param {MessageEvent} event */
 	const onMessage = (event) => {
-		if (event.source !== window.parent || event.data?.type !== PICK) return;
-		setPicking(event.data.on === true);
+		if (event.source !== window.parent) return;
+		const data = event.data;
+		if (data?.type === PICK) {
+			editing = data.on === true && data.edit === true;
+			setPicking(data.on === true);
+		} else if (data?.type === APPLY && data.kind === 'text') {
+			if (typeof data.find === 'string' && typeof data.replace === 'string') {
+				applyText(
+					oneLine(data.find),
+					oneLine(data.replace),
+					typeof data.tag === 'string' ? data.tag : null,
+					typeof data.landmark === 'string' ? data.landmark : null
+				);
+			}
+		}
 	};
 
 	window.addEventListener('message', onMessage);
