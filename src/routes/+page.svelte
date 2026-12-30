@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { scrollReveal } from '$lib/actions/scrollReveal.js';
 	import { splitWords, scramble, countUp } from '$lib/actions/motion.js';
+	import { withAttribution } from '$lib/attribution.js';
 	import { fly } from 'svelte/transition';
 	import { prefersReducedMotion } from 'svelte/motion';
 
@@ -303,7 +304,7 @@
 		try {
 			const response = await fetch(CONTACT_FORM_URL, {
 				method: 'POST',
-				body: new URLSearchParams(data)
+				body: withAttribution(new URLSearchParams(data))
 			});
 			const body = await response.json().catch(() => ({}));
 

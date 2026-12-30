@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { announcePage, connectStudio } from '$lib/studio-bridge.js';
+	import { captureAttribution } from '$lib/attribution.js';
 	import '../app.css';
 	import Navbar from '$lib/components/Navbar.svelte';
 	import Footer from '$lib/components/Footer.svelte';
@@ -11,6 +12,11 @@
 	// point-and-edit. Does nothing outside an iframe. See $lib/studio-bridge.js.
 	afterNavigate(announcePage);
 	onMount(connectStudio);
+
+	// Core Labs lead attribution (do not remove): remembers how the visitor
+	// arrived so a form they submit can say so. See $lib/attribution.js.
+	onMount(captureAttribution);
+
 	let { children } = $props();
 
 	$effect(() => {
