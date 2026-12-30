@@ -24,9 +24,13 @@
 	<div class="container mx-auto px-4 pt-20 pb-10 sm:px-6 sm:pt-28 lg:px-8">
 		<div class="grid gap-16 lg:grid-cols-[1.2fr_1fr]">
 			<div>
-				<a href="/" class="sd-wordmark inline-flex items-center gap-4 sm:gap-5" aria-label="Core Labs home">
+				<a
+					href="/"
+					class="sd-wordmark inline-flex items-center gap-4 sm:gap-5"
+					aria-label="Core Labs home"
+				>
 					<span
-						class="flex h-16 w-16 shrink-0 items-center justify-center rounded-[1.25rem] bg-gradient-to-br from-brand-blue to-brand-violet shadow-[0_10px_40px_-8px_rgba(116,51,255,0.6)] sm:h-24 sm:w-24 sm:rounded-[1.75rem]"
+						class="from-brand-blue to-brand-violet flex h-16 w-16 shrink-0 items-center justify-center rounded-[1.25rem] bg-gradient-to-br shadow-[0_10px_40px_-8px_rgba(116,51,255,0.6)] sm:h-24 sm:w-24 sm:rounded-[1.75rem]"
 					>
 						<span class="text-2xl font-bold tracking-tight text-white sm:text-4xl">CL</span>
 					</span>
@@ -72,7 +76,10 @@
 				<a href="/terms-of-service" class="transition-colors hover:text-white">Terms of Service</a>
 			</div>
 			<p>
-				Proudly made by <a href="https://www.corelabs.digital/" class="text-white/70 transition-colors hover:text-white">Core Labs</a>
+				Proudly made by <a
+					href="https://www.corelabs.digital/"
+					class="text-white/70 transition-colors hover:text-white">Core Labs</a
+				>
 			</p>
 		</div>
 	</div>

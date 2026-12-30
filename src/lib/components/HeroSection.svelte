@@ -1,19 +1,22 @@
 <!-- HeroSection.svelte -->
-<script lang="ts">
-	import { onMount } from 'svelte';
-	import { scrollReveal, pageLoad } from '$lib/actions/scrollReveal.js';
+<script>
+	import { pageLoad } from '$lib/actions/scrollReveal.js';
 
-	export let onGetCustomSolution: (() => void) | undefined;
-	export let onViewCaseStudies: (() => void) | undefined;
+	/** @type {(() => void) | undefined} */
+	export let onGetCustomSolution;
+	/** @type {(() => void) | undefined} */
+	export let onViewCaseStudies;
 
-	const handlePrimary = (e: MouseEvent) => {
+	/** @param {MouseEvent} e */
+	const handlePrimary = (e) => {
 		if (onGetCustomSolution) {
 			e.preventDefault();
 			onGetCustomSolution();
 		}
 	};
 
-	const handleSecondary = (e: MouseEvent) => {
+	/** @param {MouseEvent} e */
+	const handleSecondary = (e) => {
 		if (onViewCaseStudies) {
 			e.preventDefault();
 			onViewCaseStudies();
@@ -38,14 +41,14 @@
 				We create stunning software and websites for leading <span class="text-accent">brands</span>
 			</h1>
 
-			<p 
+			<p
 				class="text-muted-foreground mx-auto mt-8 max-w-3xl text-xl leading-8 text-pretty sm:text-2xl"
 				use:pageLoad={{ delay: 200 }}
 			>
 				With the team and platform to take your project from idea to launch
 			</p>
 
-			<div 
+			<div
 				class="mt-12 flex flex-wrap items-center justify-center gap-5"
 				use:pageLoad={{ delay: 300 }}
 			>
@@ -93,7 +96,7 @@
 				</a>
 			</div>
 
-			<div 
+			<div
 				class="mt-20 grid grid-cols-2 gap-10 md:grid-cols-4"
 				use:pageLoad={{ delay: 400, stagger: true, staggerDelay: 100 }}
 			>
@@ -129,7 +132,7 @@
 				transparent 70%
 			),
 			/* Darkened base gradient using the same hues */
-				linear-gradient(109deg, #0a0f2a 0%, #0d0a1f 30%, #150d2a 60%, #1a1035 100%);
+			linear-gradient(109deg, #0a0f2a 0%, #0d0a1f 30%, #150d2a 60%, #1a1035 100%);
 	}
 
 	.hero-heading {

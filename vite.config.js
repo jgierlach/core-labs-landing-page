@@ -4,7 +4,6 @@ import { defineConfig } from 'vite';
 import { readFileSync, readdirSync } from 'fs';
 import path from 'path';
 
-
 // Placeholder-SEO guard: example.com URLs in robots.txt/sitemap/llms.txt/page
 // heads must never reach the launched site. Warn-only until a custom
 // production domain is attached, then fail the build. URL form only —

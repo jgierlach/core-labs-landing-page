@@ -15,7 +15,7 @@ Both are equally toxic and misleading in their own ways, but they raise a real q
 
 There’s advice that, no matter how often older and wiser people offer it, you’re convinced it doesn’t apply to you.
 
-I thought this sort of platitude was for people who lacked passion, willpower, and work ethic. 
+I thought this sort of platitude was for people who lacked passion, willpower, and work ethic.
 
 As with many things, life would humble me. It was 2 years into starting my first company that we hit the 1 million dollar ARR milestone.
 
@@ -33,15 +33,15 @@ To avoid that fate, realize there are times to jog and times to sprint. If you w
 
 That doesn't mean there won't be times to sprint, but you can't do it all the time.
 
-Your health is your company's greatest asset. 
+Your health is your company's greatest asset.
 
 Most people have the relative security of a paycheck on a predictable schedule.
 
 They are largely disconnected from the overall health (or the lack thereof) of the organization responsible for paying them.
 
-You enjoy no such luxury or security. 
+You enjoy no such luxury or security.
 
-### Prolonged psychological stress is a tax paid for by the physical body. 
+### Prolonged psychological stress is a tax paid for by the physical body.
 
 If you are running a small business, with limited resources and employees, the level of stress you carry far exceeds the norm.
 
@@ -61,7 +61,7 @@ The default founder approach often looks like this:
 
 This is exacerbated by our culture's worship of figures who sacrifice seemingly everything for their companies.
 
-It's not wrong to want your business to succeed beyond your wildest dreams. I know I do. 
+It's not wrong to want your business to succeed beyond your wildest dreams. I know I do.
 
 But it's misguided to try and do so at the expense of your family, health, and relationships.
 
@@ -77,7 +77,7 @@ But that doesn’t mean you have to sacrifice your health.
 
 If I start to sound like your mother, then I apologize in advance, but you need to take a long hard look at your diet, sleep, and exercise.
 
-Give yourself an honest grade on all three. 
+Give yourself an honest grade on all three.
 
 If, like I was, you’re failing across the board, I’ve heard every excuse. I’ve made every excuse.
 
@@ -103,11 +103,11 @@ Sleep is still very much a work in progress. I'm prone to late night moments of 
 
 Most positive and lasting change happens slowly and incrementally over time. We slowly move towards spending less and saving more. Or eating less unhealthy food and exercising more. The inverse of this is equally true. Attempted positive changes made by a person that are sudden and drastic are rarely lasting or sustainable.
 
-You don't need to start doing CrossFit 7 days a week or try an ambitious diet for the first time. 
+You don't need to start doing CrossFit 7 days a week or try an ambitious diet for the first time.
 
 If you are active by taking the dog on a long walk, or playing pickleball with friends, then make sure you continue to do those things regardless of what's going on at the office.
 
-I'm not a health guru. I share none of what I personally do to better manage my health as prescriptive advice. 
+I'm not a health guru. I share none of what I personally do to better manage my health as prescriptive advice.
 
 But I hope this gets your gears turning about how you can better structure your workday around your health, not in opposition to it.
 

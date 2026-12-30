@@ -13,7 +13,8 @@
 	let errorMessage = $state('');
 
 	const CONTACT_FORM_SLUG = 'contact-page-533048';
-	const CONTACT_FORM_SUBMIT_URL = 'https://api.corelabs.digital/api/forms/contact-page-533048/submit';
+	const CONTACT_FORM_SUBMIT_URL =
+		'https://api.corelabs.digital/api/forms/contact-page-533048/submit';
 
 	// hCaptcha site key
 	const HCAPTCHA_SITEKEY = '9f64291e-4d3a-4ae8-b4ee-5692268481b2';
@@ -88,7 +89,8 @@
 		}
 
 		// Check hCaptcha
-		const hcaptchaResponse = hcaptchaWidgetId === null ? '' : window.hcaptcha.getResponse(hcaptchaWidgetId);
+		const hcaptchaResponse =
+			hcaptchaWidgetId === null ? '' : window.hcaptcha.getResponse(hcaptchaWidgetId);
 
 		if (!hcaptchaResponse) {
 			errorMessage = 'Please complete the CAPTCHA verification.';
@@ -360,7 +362,7 @@
 						<input
 							type="text"
 							name="website"
-							class="absolute left-[-10000px] top-auto h-px w-px overflow-hidden"
+							class="absolute top-auto left-[-10000px] h-px w-px overflow-hidden"
 							tabindex="-1"
 							autocomplete="off"
 						/>
@@ -521,7 +523,9 @@
 				use:scrollReveal={{ delay: 150, stagger: true, staggerDelay: 100 }}
 			>
 				{#each faqs as faq}
-					<div class="glass-card rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+					<div
+						class="glass-card rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm"
+					>
 						<h3 class="text-lg font-semibold text-white">{faq.question}</h3>
 						<p class="mt-3 leading-relaxed text-white/70">{faq.answer}</p>
 					</div>

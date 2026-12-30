@@ -1,13 +1,7 @@
 <!-- TestimonialsSection.svelte -->
-<script lang="ts">
-	type Testimonial = {
-		quote: string;
-		author: string;
-		title: string;
-		company: string;
-	};
-
-	export let testimonials: Testimonial[] = [
+<script>
+	/** @type {Array<{ quote: string, author: string, title: string, company: string }>} */
+	export let testimonials = [
 		{
 			quote:
 				'We were paying $15K/month across 8 different SaaS tools. Core Labs built us a unified platform for a fraction of the cost. Game changer.',
@@ -31,7 +25,8 @@
 		}
 	];
 
-	const getInitials = (name: string) =>
+	/** @param {string} name */
+	const getInitials = (name) =>
 		name
 			.split(' ')
 			.map((n) => n[0])
@@ -41,10 +36,10 @@
 <section id="testimonials" class="bg-secondary/20 py-20 sm:py-32">
 	<div class="container mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="mx-auto max-w-2xl text-center">
-			<h2 class="text-foreground text-balance text-3xl font-bold tracking-tight sm:text-4xl">
+			<h2 class="text-foreground text-3xl font-bold tracking-tight text-balance sm:text-4xl">
 				Trusted by forward-thinking businesses
 			</h2>
-			<p class="text-muted-foreground mt-4 text-pretty text-lg">
+			<p class="text-muted-foreground mt-4 text-lg text-pretty">
 				See how companies are breaking free from expensive SaaS subscriptions
 			</p>
 		</div>
@@ -59,16 +54,16 @@
 							</blockquote>
 							<div class="flex items-center">
 								<div
-									class="mr-4 flex h-12 w-12 items-center justify-center rounded-full bg-accent/20"
+									class="bg-accent/20 mr-4 flex h-12 w-12 items-center justify-center rounded-full"
 								>
-									<span class="text-lg font-semibold text-accent">
+									<span class="text-accent text-lg font-semibold">
 										{getInitials(testimonial.author)}
 									</span>
 								</div>
 								<div>
 									<div class="text-card-foreground font-semibold">{testimonial.author}</div>
 									<div class="text-muted-foreground text-sm">{testimonial.title}</div>
-									<div class="text-sm text-accent">{testimonial.company}</div>
+									<div class="text-accent text-sm">{testimonial.company}</div>
 								</div>
 							</div>
 						</div>

@@ -1,22 +1,18 @@
 <!-- Header.svelte -->
-<script lang="ts">
+<script>
 	import { onMount } from 'svelte';
 	import { page } from '$app/stores';
 
 	let servicesOpen = $state(false);
 	let mobileMenuOpen = $state(false);
 
-	// Navigation items for reuse
-	const navItems = [
-		{ href: '/', label: 'Home', exact: true },
-		{ href: '/services', label: 'Services', hasDropdown: true },
-		{ href: 'https://client.corelabs.digital/', label: 'Client Portal', external: true },
-		{ href: '/#intake-form', label: 'Work with us' },
-		{ href: '/contact', label: 'Contact' }
-	];
-
 	// Check if a nav item is active
-	function isActive(href: string, exact = false): boolean {
+	/**
+	 * @param {string} href
+	 * @param {boolean} [exact]
+	 * @returns {boolean}
+	 */
+	function isActive(href, exact = false) {
 		const currentPath = $page.url.pathname;
 		if (exact) {
 			return currentPath === href;
@@ -220,7 +216,12 @@
 				</a>
 			</li>
 			<li class="mobile-nav-item" style="--delay: 1">
-				<a href="/#intake-form" class="mobile-nav-link" onclick={() => (mobileMenuOpen = false)} tabindex={mobileMenuOpen ? 0 : -1}>
+				<a
+					href="/#intake-form"
+					class="mobile-nav-link"
+					onclick={() => (mobileMenuOpen = false)}
+					tabindex={mobileMenuOpen ? 0 : -1}
+				>
 					Services
 				</a>
 			</li>
@@ -235,7 +236,12 @@
 				</a>
 			</li> -->
 			<li class="mobile-nav-item" style="--delay: 3">
-				<a href="/#intake-form" class="mobile-nav-link" onclick={() => (mobileMenuOpen = false)} tabindex={mobileMenuOpen ? 0 : -1}>
+				<a
+					href="/#intake-form"
+					class="mobile-nav-link"
+					onclick={() => (mobileMenuOpen = false)}
+					tabindex={mobileMenuOpen ? 0 : -1}
+				>
 					Work with us
 				</a>
 			</li>
@@ -280,67 +286,6 @@
 </nav>
 
 <style>
-	.logo-circle {
-		background: linear-gradient(135deg, #334fff 0%, #7433ff 100%);
-		box-shadow: 0 0 20px rgba(116, 51, 255, 0.3);
-		transition: all 0.3s ease;
-	}
-
-	.logo-circle:hover {
-		box-shadow: 0 0 25px rgba(116, 51, 255, 0.5);
-		transform: scale(1.05);
-	}
-
-	/* Option 2 - Code Brackets */
-	.logo-brackets {
-		transition: all 0.3s ease;
-	}
-
-	.logo-brackets:hover .bracket {
-		transform: scaleX(1.1);
-	}
-
-	.logo-brackets .bracket {
-		display: inline-block;
-		transition: all 0.3s ease;
-	}
-
-	/* Option 3 - Hexagon */
-	.logo-hexagon {
-		background: linear-gradient(135deg, #334fff 0%, #7433ff 100%);
-		clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-		transition: all 0.3s ease;
-		filter: drop-shadow(0 0 8px rgba(116, 51, 255, 0.4));
-	}
-
-	.logo-hexagon:hover {
-		transform: scale(1.1);
-		filter: drop-shadow(0 0 15px rgba(116, 51, 255, 0.6));
-	}
-
-	/* Option 4 - Abstract Monogram */
-	.logo-monogram svg {
-		filter: drop-shadow(0 0 8px rgba(116, 51, 255, 0.3));
-		transition: all 0.3s ease;
-	}
-
-	.logo-monogram:hover svg {
-		filter: drop-shadow(0 0 12px rgba(116, 51, 255, 0.5));
-		transform: scale(1.1);
-	}
-
-	.logo-monogram .c-path {
-		transition: all 0.3s ease;
-	}
-
-	.logo-monogram .l-path {
-		transition: all 0.3s ease;
-	}
-
-	.logo-monogram:hover .l-path {
-		stroke: url(#logoGradient);
-	}
-
 	/* Option 5 - Rounded Square App Icon */
 	.logo-app-icon > div {
 		box-shadow: 0 4px 15px rgba(116, 51, 255, 0.3);

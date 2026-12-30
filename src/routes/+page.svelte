@@ -11,8 +11,13 @@
 	let features = $state([
 		{
 			title: 'Unified Platform',
-			description: 'Replace multiple SaaS subscriptions with one comprehensive custom solution that handles all your business needs under one roof.',
-			points: ['One login for the whole team', 'One source of truth', 'No more copy-paste between tools'],
+			description:
+				'Replace multiple SaaS subscriptions with one comprehensive custom solution that handles all your business needs under one roof.',
+			points: [
+				'One login for the whole team',
+				'One source of truth',
+				'No more copy-paste between tools'
+			],
 			stat: '1',
 			statLabel: 'Platform, not ten',
 			image: 'hometown.jpg',
@@ -21,7 +26,8 @@
 		},
 		{
 			title: '100% Custom Built',
-			description: 'Every feature is built specifically for your business processes. No more settling for 60% functionality from off-the-shelf solutions.',
+			description:
+				'Every feature is built specifically for your business processes. No more settling for 60% functionality from off-the-shelf solutions.',
 			points: ['Built around your workflow', 'Your terms, your screens', 'Features only you need'],
 			stat: '100%',
 			statLabel: 'Custom fit',
@@ -31,7 +37,8 @@
 		},
 		{
 			title: 'Massive Cost Savings',
-			description: 'Replace a stack of expensive SaaS subscriptions with one. Our custom solutions typically cost 40% less than multiple vendor subscriptions.',
+			description:
+				'Replace a stack of expensive SaaS subscriptions with one. Our custom solutions typically cost 40% less than multiple vendor subscriptions.',
 			points: ['No stacked subscriptions', 'One monthly subscription', 'Pays for itself'],
 			stat: '40%',
 			statLabel: 'Typical cost savings',
@@ -41,7 +48,8 @@
 		},
 		{
 			title: 'Evolves With You',
-			description: 'Unlike static SaaS products, your custom platform grows and adapts as your business needs change over time.',
+			description:
+				'Unlike static SaaS products, your custom platform grows and adapts as your business needs change over time.',
 			points: ['Ongoing feature development', 'Scales as you grow', '24/7 priority support'],
 			stat: '24/7',
 			statLabel: 'Support',
@@ -54,6 +62,7 @@
 	let activeFeature = $state(0);
 
 	// ===== Stats Data =====
+	// eslint-disable-next-line no-unused-vars -- read by the commented-out sections further down
 	let stats = $state([
 		{ value: '40%', label: 'Cost Savings' },
 		{ value: '100%', label: 'Custom Fit' },
@@ -161,6 +170,7 @@
 	}
 
 	// ===== Pricing Data =====
+	// eslint-disable-next-line no-unused-vars -- read by the commented-out sections further down
 	let plans = $state([
 		{
 			name: 'Custom Build',
@@ -348,13 +358,19 @@
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="Core Labs" />
 	<meta property="og:title" content="Core Labs - Custom Software Solutions" />
-	<meta property="og:description" content="Replace expensive SaaS subscriptions with custom software built specifically for your business. Reduce costs by 40% with unified solutions." />
+	<meta
+		property="og:description"
+		content="Replace expensive SaaS subscriptions with custom software built specifically for your business. Reduce costs by 40% with unified solutions."
+	/>
 	<meta property="og:url" content="https://www.corelabs.digital/" />
 	<meta property="og:image" content="https://www.corelabs.digital/logos/core-labs-full-logo.png" />
 
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="Core Labs - Custom Software Solutions" />
-	<meta name="twitter:description" content="Replace expensive SaaS subscriptions with custom software built specifically for your business. Reduce costs by 40% with unified solutions." />
+	<meta
+		name="twitter:description"
+		content="Replace expensive SaaS subscriptions with custom software built specifically for your business. Reduce costs by 40% with unified solutions."
+	/>
 	<meta name="twitter:image" content="https://www.corelabs.digital/logos/core-labs-full-logo.png" />
 </svelte:head>
 
@@ -385,7 +401,7 @@
 {#snippet checkIcon()}
 	<svg
 		xmlns="http://www.w3.org/2000/svg"
-		class="h-4 w-4 shrink-0 text-lilac"
+		class="text-lilac h-4 w-4 shrink-0"
 		fill="none"
 		viewBox="0 0 24 24"
 		stroke="currentColor"
@@ -398,17 +414,24 @@
 
 <!-- Hero: an inset rounded panel, headline anchored bottom-left, real work on the right -->
 <section class="px-2 pt-2 sm:px-3 sm:pt-3">
-	<div class="hero-gradient sd-recede relative isolate overflow-hidden rounded-[2rem] sm:rounded-[2.5rem]">
+	<div
+		class="hero-gradient sd-recede relative isolate overflow-hidden rounded-[2rem] sm:rounded-[2.5rem]"
+	>
 		<div
 			class="grid-lines absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]"
 			aria-hidden="true"
 		></div>
 
-		<div class="container mx-auto px-5 pt-28 pb-12 sm:px-8 sm:pt-40 sm:pb-16 lg:px-12 lg:pt-44 lg:pb-20">
+		<div
+			class="container mx-auto px-5 pt-28 pb-12 sm:px-8 sm:pt-40 sm:pb-16 lg:px-12 lg:pt-44 lg:pb-20"
+		>
 			<div class="grid items-end gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
 				<div class="sd-lift">
-					<p class="flex items-center gap-3 font-mono text-xs tracking-widest text-white/60 uppercase">
-						<span class="h-2 w-2 rounded-full bg-gradient-to-r from-brand-blue to-brand-violet"></span>
+					<p
+						class="flex items-center gap-3 font-mono text-xs tracking-widest text-white/60 uppercase"
+					>
+						<span class="from-brand-blue to-brand-violet h-2 w-2 rounded-full bg-gradient-to-r"
+						></span>
 						Custom software &amp; websites
 					</p>
 					<h1
@@ -429,7 +452,7 @@
 						>
 							Get started
 							<span
-								class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand-violet transition-transform group-hover:translate-x-0.5"
+								class="text-brand-violet flex h-10 w-10 items-center justify-center rounded-full bg-white transition-transform group-hover:translate-x-0.5"
 							>
 								{@render arrowIcon()}
 							</span>
@@ -459,7 +482,7 @@
 					</div>
 
 					<div
-						class="relative mt-12 w-[90%] rounded-[1.5rem] border border-white/15 bg-surface p-2 shadow-[0_30px_80px_-20px_rgba(116,51,255,0.55)] sm:mt-16"
+						class="bg-surface relative mt-12 w-[90%] rounded-[1.5rem] border border-white/15 p-2 shadow-[0_30px_80px_-20px_rgba(116,51,255,0.55)] sm:mt-16"
 					>
 						<div class="flex items-center gap-1.5 px-3 pt-1.5 pb-2.5" aria-hidden="true">
 							<span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
@@ -481,11 +504,11 @@
 					</div>
 
 					<div
-						class="hero-chip-in absolute right-0 bottom-0 rounded-2xl border border-white/10 bg-surface-raised/95 px-5 py-4 shadow-xl backdrop-blur"
+						class="hero-chip-in bg-surface-raised/95 absolute right-0 bottom-0 rounded-2xl border border-white/10 px-5 py-4 shadow-xl backdrop-blur"
 					>
 						<p class="font-heading text-3xl font-medium text-white tabular-nums" use:countUp>40%</p>
 						<span
-							class="mt-1 inline-flex rounded-md bg-lilac/15 px-2 py-0.5 font-mono text-[10px] tracking-wider text-lilac uppercase"
+							class="bg-lilac/15 text-lilac mt-1 inline-flex rounded-md px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase"
 							>Lower cost vs. SaaS</span
 						>
 					</div>
@@ -521,7 +544,7 @@
 						href={build.url}
 						target="_blank"
 						rel="noopener"
-						class="flex h-24 items-center justify-center px-3 text-center font-heading text-sm font-semibold text-balance text-white/55 transition-colors hover:bg-white/[0.03] hover:text-white sm:h-28 sm:text-base"
+						class="font-heading flex h-24 items-center justify-center px-3 text-center text-sm font-semibold text-balance text-white/55 transition-colors hover:bg-white/[0.03] hover:text-white sm:h-28 sm:text-base"
 					>
 						{build.client}<span class="sr-only"> (opens in a new tab)</span>
 					</a>
@@ -548,16 +571,19 @@
 				<span class="text-gradient-purple">Free Website Redesign.</span> See what your site could look
 				like, tailored to your business.
 			</h2>
-			<p class="mx-auto mt-6 max-w-xl text-lg text-pretty text-white/60" use:scrollReveal={{ delay: 250 }}>
+			<p
+				class="mx-auto mt-6 max-w-xl text-lg text-pretty text-white/60"
+				use:scrollReveal={{ delay: 250 }}
+			>
 				A free custom design preview. No commitment, no credit card required.
 			</p>
 		</div>
 
 		<div
-			class="sd-rise relative mx-auto mt-14 max-w-3xl overflow-hidden rounded-[2rem] border border-white/10 bg-surface px-6 pt-10 pb-14 sm:px-14 sm:pt-14"
+			class="sd-rise bg-surface relative mx-auto mt-14 max-w-3xl overflow-hidden rounded-[2rem] border border-white/10 px-6 pt-10 pb-14 sm:px-14 sm:pt-14"
 		>
 			<div
-				class="pointer-events-none absolute -top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-brand-violet/25 blur-3xl"
+				class="bg-brand-violet/25 pointer-events-none absolute -top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full blur-3xl"
 				aria-hidden="true"
 			></div>
 
@@ -570,7 +596,9 @@
 						<span class="h-2 w-2 rounded-full bg-white/20"></span>
 						<span class="h-2 w-2 rounded-full bg-white/20"></span>
 						<span class="h-2 w-2 rounded-full bg-white/20"></span>
-						<span class="ml-2 font-mono text-[10px] tracking-[0.2em] text-white/50 uppercase">Today</span>
+						<span class="ml-2 font-mono text-[10px] tracking-[0.2em] text-white/50 uppercase"
+							>Today</span
+						>
 					</div>
 					<div class="mt-4 space-y-2">
 						<div class="h-2.5 w-2/3 rounded bg-white/15"></div>
@@ -581,7 +609,7 @@
 				</div>
 
 				<div
-					class="relative mt-16 ml-auto w-[85%] rounded-2xl border border-white/15 bg-background shadow-2xl shadow-brand-violet/20"
+					class="bg-background shadow-brand-violet/20 relative mt-16 ml-auto w-[85%] rounded-2xl border border-white/15 shadow-2xl"
 				>
 					<div class="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
 						<span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
@@ -590,7 +618,7 @@
 						<span class="ml-3 h-4 flex-1 rounded-full bg-white/5"></span>
 					</div>
 					<div class="p-5 sm:p-6">
-						<div class="rounded-xl bg-gradient-to-br from-brand-blue/40 to-brand-violet/40 p-5">
+						<div class="from-brand-blue/40 to-brand-violet/40 rounded-xl bg-gradient-to-br p-5">
 							<div class="h-3 w-3/4 rounded bg-white/90"></div>
 							<div class="mt-2 h-3 w-1/2 rounded bg-white/90"></div>
 							<div class="mt-4 h-2 w-5/6 rounded bg-white/40"></div>
@@ -604,9 +632,9 @@
 					</div>
 
 					<div
-						class="absolute -bottom-5 -left-4 flex items-center gap-2 rounded-full border border-white/15 bg-surface-raised px-4 py-2 font-mono text-[11px] tracking-wider text-white uppercase shadow-lg sm:-left-8"
+						class="bg-surface-raised absolute -bottom-5 -left-4 flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 font-mono text-[11px] tracking-wider text-white uppercase shadow-lg sm:-left-8"
 					>
-						<span class="h-2 w-2 rounded-full bg-lilac"></span>
+						<span class="bg-lilac h-2 w-2 rounded-full"></span>
 						Preview in 5 business days
 					</div>
 				</div>
@@ -630,11 +658,11 @@
 		<div class="mt-10 flex flex-col items-center gap-3">
 			<a
 				href="/website-redesign"
-				class="btn-gradient btn-animate group inline-flex items-center gap-4 rounded-full py-2 pr-2 pl-6 font-mono text-sm tracking-wider text-white uppercase shadow-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-none"
+				class="btn-gradient btn-animate group focus-visible:ring-ring focus-visible:ring-offset-background inline-flex items-center gap-4 rounded-full py-2 pr-2 pl-6 font-mono text-sm tracking-wider text-white uppercase shadow-lg focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:outline-none"
 			>
 				Get my free design preview
 				<span
-					class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand-violet transition-transform group-hover:translate-x-0.5"
+					class="text-brand-violet flex h-10 w-10 items-center justify-center rounded-full bg-white transition-transform group-hover:translate-x-0.5"
 				>
 					{@render arrowIcon()}
 				</span>
@@ -646,20 +674,23 @@
 
 <!-- Why custom: numbered tabs over a single panel -->
 <section id="features" class="scroll-mt-24 px-2 sm:px-3">
-	<div class="sd-rise rounded-[2rem] bg-surface py-20 sm:rounded-[2.5rem] sm:py-28">
+	<div class="sd-rise bg-surface rounded-[2rem] py-20 sm:rounded-[2.5rem] sm:py-28">
 		<div class="container mx-auto px-4 sm:px-6 lg:px-8">
 			<div class="grid gap-6 lg:grid-cols-[1fr_2fr]">
 				{@render eyebrow('Why custom')}
 				<div>
 					<h2
-				use:splitWords
+						use:splitWords
 						class="font-heading text-3xl leading-[1.1] font-medium tracking-tight text-balance text-white sm:text-4xl lg:text-5xl"
 					>
 						Software that adapts to your business, <span class="text-white/40"
 							>not the other way around.</span
 						>
 					</h2>
-					<p class="mt-5 max-w-2xl text-lg text-pretty text-white/60" use:scrollReveal={{ delay: 250 }}>
+					<p
+						class="mt-5 max-w-2xl text-lg text-pretty text-white/60"
+						use:scrollReveal={{ delay: 250 }}
+					>
 						Traditional SaaS forces you to adapt your business to their software. We build software
 						that adapts to your business.
 					</p>
@@ -696,7 +727,7 @@
 						<span
 							class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono text-xs {activeFeature ===
 							i
-								? 'bg-white text-brand-violet'
+								? 'text-brand-violet bg-white'
 								: 'bg-background text-white/80 ring-1 ring-white/10'}">0{i + 1}</span
 						>
 						{feature.title}
@@ -709,14 +740,16 @@
 					id="feature-panel"
 					role="tabpanel"
 					aria-labelledby="feature-tab-{activeFeature}"
-					class="mt-4 grid gap-10 rounded-[1.75rem] border border-white/10 bg-background/60 p-6 sm:p-10 lg:grid-cols-2 lg:gap-14 lg:p-12"
+					class="bg-background/60 mt-4 grid gap-10 rounded-[1.75rem] border border-white/10 p-6 sm:p-10 lg:grid-cols-2 lg:gap-14 lg:p-12"
 				>
 					<div
 						class="flex flex-col"
 						in:fly={{ y: 24, duration: prefersReducedMotion.current ? 0 : 600, opacity: 0 }}
 					>
-						<h3 class="font-heading flex items-center gap-3 text-2xl font-medium text-white sm:text-3xl">
-							<span class="h-2.5 w-2.5 shrink-0 rounded-full bg-lilac" aria-hidden="true"></span>
+						<h3
+							class="font-heading flex items-center gap-3 text-2xl font-medium text-white sm:text-3xl"
+						>
+							<span class="bg-lilac h-2.5 w-2.5 shrink-0 rounded-full" aria-hidden="true"></span>
 							{feature.title}
 						</h3>
 						<p class="mt-5 max-w-md text-lg leading-relaxed text-pretty text-white/70">
@@ -724,7 +757,9 @@
 						</p>
 						<ul class="mt-6 space-y-2.5 font-mono text-xs tracking-wider text-white/50 uppercase">
 							{#each feature.points as point}
-								<li class="flex gap-3"><span class="text-lilac" aria-hidden="true">+</span>{point}</li>
+								<li class="flex gap-3">
+									<span class="text-lilac" aria-hidden="true">+</span>{point}
+								</li>
 							{/each}
 						</ul>
 						<div class="mt-10 lg:mt-auto lg:pt-12">
@@ -735,7 +770,7 @@
 								{feature.stat}
 							</p>
 							<span
-								class="mt-3 inline-flex rounded-md bg-lilac/15 px-2.5 py-1 font-mono text-xs tracking-wider text-lilac uppercase"
+								class="bg-lilac/15 text-lilac mt-3 inline-flex rounded-md px-2.5 py-1 font-mono text-xs tracking-wider uppercase"
 								>{feature.statLabel}</span
 							>
 						</div>
@@ -743,8 +778,13 @@
 
 					<div class="sd-drift self-center">
 						<figure
-							in:fly={{ y: 40, duration: prefersReducedMotion.current ? 0 : 750, delay: 80, opacity: 0 }}
-							class="relative overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-brand-blue/40 to-brand-violet/40 p-3 sm:p-5"
+							in:fly={{
+								y: 40,
+								duration: prefersReducedMotion.current ? 0 : 750,
+								delay: 80,
+								opacity: 0
+							}}
+							class="from-brand-blue/40 to-brand-violet/40 relative overflow-hidden rounded-[1.5rem] bg-gradient-to-br p-3 sm:p-5"
 						>
 							<img
 								src="/portfolio/{feature.image}"
@@ -758,7 +798,9 @@
 							<figcaption
 								class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 px-1 font-mono text-[11px] tracking-wider text-white/70 uppercase"
 							>
-								<span class="rounded-md bg-background/80 px-2 py-0.5 text-white">{feature.client}</span>
+								<span class="bg-background/80 rounded-md px-2 py-0.5 text-white"
+									>{feature.client}</span
+								>
 								{feature.caption}
 							</figcaption>
 						</figure>
@@ -769,7 +811,6 @@
 	</div>
 </section>
 
-
 <!-- What we've built recently -->
 <section id="recent-work" class="scroll-mt-24 py-20 sm:py-28">
 	<div class="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -777,7 +818,7 @@
 			<div class="max-w-2xl">
 				{@render eyebrow('Recent work')}
 				<h2
-				use:splitWords
+					use:splitWords
 					class="font-heading mt-6 text-3xl leading-[1.1] font-medium tracking-tight text-balance text-white sm:text-4xl lg:text-5xl"
 				>
 					What we've built <span class="text-gradient-purple">recently</span>
@@ -789,7 +830,7 @@
 					type="button"
 					onclick={() => scrollRail(-1)}
 					aria-label="Show previous projects"
-					class="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white hover:text-background"
+					class="hover:text-background flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white"
 				>
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
@@ -807,7 +848,7 @@
 					type="button"
 					onclick={() => scrollRail(1)}
 					aria-label="Show next projects"
-					class="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white hover:text-background"
+					class="hover:text-background flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white"
 				>
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
@@ -832,7 +873,7 @@
 		<div
 			bind:this={railElement}
 			use:scrollReveal={{ stagger: true, staggerDelay: 90 }}
-				class="rail-scroll flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/40"
+			class="rail-scroll flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/40"
 			tabindex="0"
 			role="region"
 			aria-label="Recent projects, scrollable"
@@ -846,7 +887,7 @@
 						class="group block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/40"
 					>
 						<div
-							class="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-surface p-2"
+							class="bg-surface relative overflow-hidden rounded-[1.5rem] border border-white/10 p-2"
 						>
 							<img
 								src="/portfolio/{build.image}"
@@ -861,7 +902,7 @@
 
 						<div class="mt-5">
 							<span
-								class="inline-flex rounded-md bg-lilac/15 px-2 py-0.5 font-mono text-[11px] tracking-wider text-lilac uppercase"
+								class="bg-lilac/15 text-lilac inline-flex rounded-md px-2 py-0.5 font-mono text-[11px] tracking-wider uppercase"
 							>
 								{build.tag}
 							</span>
@@ -885,7 +926,11 @@
 									stroke-width="2"
 									aria-hidden="true"
 								>
-									<path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										d="M7 17L17 7M17 7H7M17 7v10"
+									/>
 								</svg>
 								<span class="sr-only">(opens in a new tab)</span>
 							</span>
@@ -999,45 +1044,53 @@ Navbar.svelte and Footer.svelte.
 
 <!-- Closing CTA + intake form in one dark panel -->
 <section id="intake-form" class="scroll-mt-20 px-2 pb-2 sm:px-3 sm:pb-3">
-	<div class="dot-field sd-rise rounded-[2rem] border border-white/10 py-20 sm:rounded-[2.5rem] sm:py-28">
+	<div
+		class="dot-field sd-rise rounded-[2rem] border border-white/10 py-20 sm:rounded-[2.5rem] sm:py-28"
+	>
 		<div class="container mx-auto px-4 sm:px-6 lg:px-8">
 			<div class="grid gap-6 lg:grid-cols-[1fr_2fr]">
 				{@render eyebrow('Start a project')}
 				<div>
 					<h2
-				use:splitWords
+						use:splitWords
 						class="font-heading text-3xl leading-[1.1] font-medium tracking-tight text-balance text-white sm:text-4xl lg:text-5xl"
 					>
 						Ready to bring your vision to <span class="text-gradient-purple">life?</span>
 					</h2>
-					<p class="mt-5 max-w-2xl text-lg text-pretty text-white/60" use:scrollReveal={{ delay: 250 }}>
+					<p
+						class="mt-5 max-w-2xl text-lg text-pretty text-white/60"
+						use:scrollReveal={{ delay: 250 }}
+					>
 						Let's build something extraordinary together. From concept to launch, we're here to make
 						it happen.
 					</p>
-					<p class="mt-6 font-mono text-xs tracking-widest text-white/50 uppercase" use:scrollReveal={{ delay: 250 }}>
+					<p
+						class="mt-6 font-mono text-xs tracking-widest text-white/50 uppercase"
+						use:scrollReveal={{ delay: 250 }}
+					>
 						Free consultation · No commitment · Response within 24 hours
 					</p>
 				</div>
 			</div>
 
 			<div class="mx-auto mt-14 max-w-5xl" use:scrollReveal={{ delay: 100 }}>
-			<form
-				bind:this={formElement}
-				class="intake-form-shadow rounded-[1.75rem] bg-white p-6 sm:p-12"
-				method="POST"
-				onsubmit={handleSubmit}
-			>
-				<input
-					type="text"
-					name="website"
-					aria-hidden="true"
-					aria-label="Leave this field empty"
-					class="absolute left-[-10000px] top-auto h-px w-px overflow-hidden"
-					tabindex="-1"
-					autocomplete="off"
-				/>
+				<form
+					bind:this={formElement}
+					class="intake-form-shadow rounded-[1.75rem] bg-white p-6 sm:p-12"
+					method="POST"
+					onsubmit={handleSubmit}
+				>
+					<input
+						type="text"
+						name="website"
+						aria-hidden="true"
+						aria-label="Leave this field empty"
+						class="absolute top-auto left-[-10000px] h-px w-px overflow-hidden"
+						tabindex="-1"
+						autocomplete="off"
+					/>
 
-				<input type="hidden" name="utm_source" value={utmSource} />
+					<input type="hidden" name="utm_source" value={utmSource} />
 
 					{#if errorMessage}
 						<div class="mb-6 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-600">
@@ -1141,8 +1194,18 @@ Navbar.svelte and Footer.svelte.
 								}}
 							>
 								<span class="text-lg">{selectedCountry.flag}</span>
-								<svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+								<svg
+									class="h-4 w-4 text-gray-400"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M19 9l-7 7-7-7"
+									/>
 								</svg>
 							</button>
 							{#if showCountryDropdown}
@@ -1202,17 +1265,21 @@ Navbar.svelte and Footer.svelte.
 						<button
 							type="submit"
 							disabled={isSubmitting}
-							class="btn-gradient btn-animate group inline-flex items-center gap-4 rounded-full py-2 pr-2 pl-6 font-mono text-sm tracking-wider text-white uppercase shadow-lg disabled:cursor-not-allowed disabled:opacity-60 {isSubmitting ? 'btn-loading' : ''}"
+							class="btn-gradient btn-animate group inline-flex items-center gap-4 rounded-full py-2 pr-2 pl-6 font-mono text-sm tracking-wider text-white uppercase shadow-lg disabled:cursor-not-allowed disabled:opacity-60 {isSubmitting
+								? 'btn-loading'
+								: ''}"
+						>
+							<span class={isSubmitting ? 'opacity-0' : ''}>Send</span>
+							<span
+								class="text-brand-violet flex h-10 w-10 items-center justify-center rounded-full bg-white {isSubmitting
+									? 'opacity-0'
+									: ''}"
 							>
-								<span class={isSubmitting ? 'opacity-0' : ''}>Send</span>
-								<span
-									class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand-violet {isSubmitting ? 'opacity-0' : ''}"
-								>
-									{@render arrowIcon()}
-								</span>
-							</button>
+								{@render arrowIcon()}
+							</span>
+						</button>
 					</div>
-			</form>
+				</form>
 			</div>
 		</div>
 	</div>

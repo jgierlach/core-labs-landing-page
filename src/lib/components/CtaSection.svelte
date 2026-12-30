@@ -1,18 +1,22 @@
 <!-- CTASection.svelte -->
-<script lang="ts">
+<script>
 	import { scrollReveal } from '$lib/actions/scrollReveal.js';
 
-	export let onDiscoveryCall: (() => void) | undefined;
-	export let onCalculateSavings: (() => void) | undefined;
+	/** @type {(() => void) | undefined} */
+	export let onDiscoveryCall;
+	/** @type {(() => void) | undefined} */
+	export let onCalculateSavings;
 
-	const handleDiscovery = (e: MouseEvent) => {
+	/** @param {MouseEvent} e */
+	const handleDiscovery = (e) => {
 		if (onDiscoveryCall) {
 			e.preventDefault();
 			onDiscoveryCall();
 		}
 	};
 
-	const handleSavings = (e: MouseEvent) => {
+	/** @param {MouseEvent} e */
+	const handleSavings = (e) => {
 		if (onCalculateSavings) {
 			e.preventDefault();
 			onCalculateSavings();
@@ -23,19 +27,20 @@
 <section class="cta-gradient relative py-20 sm:py-32">
 	<div class="container mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="mx-auto max-w-4xl text-center">
-			<h2 
+			<h2
 				class="cta-heading text-3xl font-bold tracking-tight text-balance text-white sm:text-4xl lg:text-5xl"
 				use:scrollReveal
 			>
 				Ready to bring your vision to life?
 			</h2>
-			<p 
-				class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/70 text-pretty"
+			<p
+				class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-pretty text-white/70"
 				use:scrollReveal={{ delay: 100 }}
 			>
-				Let's build something extraordinary together. From concept to launch, we're here to make it happen.
+				Let's build something extraordinary together. From concept to launch, we're here to make it
+				happen.
 			</p>
-			<div 
+			<div
 				class="mt-10 flex flex-wrap items-center justify-center gap-4"
 				use:scrollReveal={{ delay: 200 }}
 			>
@@ -82,10 +87,7 @@
 					</span>
 				</a>
 			</div>
-			<p 
-				class="mt-8 text-sm text-white/50"
-				use:scrollReveal={{ delay: 300 }}
-			>
+			<p class="mt-8 text-sm text-white/50" use:scrollReveal={{ delay: 300 }}>
 				Free consultation • No commitment • Response within 24 hours
 			</p>
 		</div>

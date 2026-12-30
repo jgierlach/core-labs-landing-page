@@ -82,6 +82,7 @@ live here because they are repo conventions:
   into a shared catalogue across client sites: one that hardcodes a client's
   colours cannot serve another, and a catalogue carrying design rather than
   structure makes every site look the same.
+
 - **Reuse the scale that is already here.** Section padding, heading sizes,
   border radii, and the neutral ramp are decisions this site has already made.
   A page that invents its own is the main way these sites drift into looking
@@ -134,56 +135,57 @@ Client forms (contact, quote request, etc.) are **registered in the Core Labs CM
 
     ```svelte
     <script>
-      import { onMount } from 'svelte'
+    	import { onMount } from 'svelte';
 
-      const HCAPTCHA_SITEKEY = '9f64291e-4d3a-4ae8-b4ee-5692268481b2'
-      let formEl
-      let captchaEl
-      let widgetId = null
+    	const HCAPTCHA_SITEKEY = '9f64291e-4d3a-4ae8-b4ee-5692268481b2';
+    	let formEl;
+    	let captchaEl;
+    	let widgetId = null;
 
-      // Idempotent: safe to call repeatedly, and across multiple forms on one page.
-      function loadHcaptcha() {
-        if (!window._hcaptchaLoader) {
-          window._hcaptchaLoader = new Promise((resolve) => {
-            window._hcaptchaOnLoad = () => resolve(window.hcaptcha)
-            const s = document.createElement('script')
-            s.src = 'https://js.hcaptcha.com/1/api.js?render=explicit&onload=_hcaptchaOnLoad'
-            s.async = true
-            document.head.append(s)
-          })
-        }
-        window._hcaptchaLoader.then((hcaptcha) => {
-          if (widgetId === null && captchaEl) {
-            // Default (normal) size on purpose — never add size: 'compact'
-            widgetId = hcaptcha.render(captchaEl, { sitekey: HCAPTCHA_SITEKEY })
-          }
-        })
-      }
+    	// Idempotent: safe to call repeatedly, and across multiple forms on one page.
+    	function loadHcaptcha() {
+    		if (!window._hcaptchaLoader) {
+    			window._hcaptchaLoader = new Promise((resolve) => {
+    				window._hcaptchaOnLoad = () => resolve(window.hcaptcha);
+    				const s = document.createElement('script');
+    				s.src = 'https://js.hcaptcha.com/1/api.js?render=explicit&onload=_hcaptchaOnLoad';
+    				s.async = true;
+    				document.head.append(s);
+    			});
+    		}
+    		window._hcaptchaLoader.then((hcaptcha) => {
+    			if (widgetId === null && captchaEl) {
+    				// Default (normal) size on purpose — never add size: 'compact'
+    				widgetId = hcaptcha.render(captchaEl, { sitekey: HCAPTCHA_SITEKEY });
+    			}
+    		});
+    	}
 
-      onMount(() => {
-        const io = new IntersectionObserver(
-          (entries) => {
-            if (entries.some((e) => e.isIntersecting)) {
-              io.disconnect()
-              loadHcaptcha()
-            }
-          },
-          { rootMargin: '300px' }
-        )
-        io.observe(formEl)
-        formEl.addEventListener('focusin', loadHcaptcha, { once: true })
-        return () => io.disconnect()
-      })
+    	onMount(() => {
+    		const io = new IntersectionObserver(
+    			(entries) => {
+    				if (entries.some((e) => e.isIntersecting)) {
+    					io.disconnect();
+    					loadHcaptcha();
+    				}
+    			},
+    			{ rootMargin: '300px' }
+    		);
+    		io.observe(formEl);
+    		formEl.addEventListener('focusin', loadHcaptcha, { once: true });
+    		return () => io.disconnect();
+    	});
     </script>
 
     <form bind:this={formEl} onsubmit={handleSubmit}>
-      <!-- fields … -->
-      <div bind:this={captchaEl} class="mb-4 min-h-[78px]"></div>
-      <!-- status area + submit button -->
+    	<!-- fields … -->
+    	<div bind:this={captchaEl} class="mb-4 min-h-[78px]"></div>
+    	<!-- status area + submit button -->
     </form>
     ```
 
   - On submit: `const token = widgetId === null ? '' : window.hcaptcha.getResponse(widgetId)`. If it's empty, block submission and show "Please complete the CAPTCHA." inline; otherwise include it in the POST body as `h-captcha-response`. Tokens are single-use — after a failed submission response, call `window.hcaptcha.reset(widgetId)` so the visitor can retry.
+
 - **Honeypot**: include the hidden spam field named in the task (default `website`), hidden with Tailwind utilities (not inline styles) and left empty: `<input type="text" name="website" class="absolute left-[-10000px] top-auto h-px w-px overflow-hidden" tabindex="-1" autocomplete="off" />`.
 - **Field names**: use the exact posted keys from the task (typically semantic names like `name`, `email`, `phone`, `message`, `company`). Every input has an associated `<label>`.
 
@@ -225,7 +227,7 @@ Core Labs sites must score in the high 90s–100 on Google Lighthouse (Performan
   - **Stock imagery (Unsplash etc.)**: download the image into `/static` and optimize it first (webp, ≤ 1920px wide for heroes / ≤ 1200px for content images, roughly ≤ 250KB) — fetch a pre-sized rendition (Unsplash supports `?auto=format&fit=crop&w=1920&q=75` at download time) or convert locally (`npx @squoosh/cli`, `sharp`, `cwebp`). Never hotlink a full-resolution stock URL. If an external image URL is unavoidable, append its CDN sizing params and add a `<link rel="preconnect">` for that origin.
   - **Hero backgrounds**: use an absolutely-positioned `<img class="absolute inset-0 h-full w-full object-cover" fetchpriority="high" width height alt>` inside a `relative` section instead of a CSS `background-image` — the browser can prioritize it and it can't shift layout.
 - **Fonts**: the default is the system font stack — it costs zero bytes and is perfectly acceptable. When the brand calls for custom type, **self-host** it: `npm install @fontsource-variable/<font>` and import it once at the top of `src/app.css` (e.g. `@import '@fontsource-variable/inter';`), then reference the family in `tailwind.config.js` `theme.extend.fontFamily`. **NEVER add a `<link>` to `fonts.googleapis.com`, `use.typekit.net`, or any third-party font CSS** — render-blocking cross-origin CSS is one of the biggest Lighthouse penalties. Maximum 2 font families per site; prefer variable fonts.
-- **No preloaders or splash screens.** These pages are prerendered static HTML that paints almost instantly; a loading overlay only *delays* first paint and tanks FCP/LCP. If a task asks for a "preloader", deliver polished entrance styling instead and note why.
+- **No preloaders or splash screens.** These pages are prerendered static HTML that paints almost instantly; a loading overlay only _delays_ first paint and tanks FCP/LCP. If a task asks for a "preloader", deliver polished entrance styling instead and note why.
 - **Animations must not hide the LCP element.** The hero headline and hero image render visible immediately — never start them at `opacity-0` waiting for JS. Scroll-triggered reveals are for below-the-fold sections only, driven by `IntersectionObserver` (never scroll listeners), animating only `transform`/`opacity`. Count-up stat numbers: add Tailwind `tabular-nums` and render the final value in markup (animate after hydration) so there's no layout shift and no empty content for crawlers.
 - **Third-party scripts & embeds**: add NO analytics, chat widgets, or tracking pixels unless the task explicitly asks; each one costs Lighthouse points. hCaptcha loads **lazily** per the Forms rules — never in `<svelte:head>`; any other genuinely required script loads `async defer` and as late as its function allows. Video embeds: `<iframe loading="lazy">` inside an `aspect-video` container, or better, a thumbnail facade that injects the iframe on click.
 - No large client-side JS libraries; Svelte ships almost none by default — keep it that way.
