@@ -1,6 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import { scrollReveal, pageLoad } from '$lib/actions/scrollReveal.js';
+	import { withAttribution } from '$lib/attribution.js';
 
 	// Contact form fields
 	let name = $state('');
@@ -102,7 +103,7 @@
 
 			const response = await fetch(CONTACT_FORM_SUBMIT_URL, {
 				method: 'POST',
-				body: new URLSearchParams(formData)
+				body: withAttribution(new URLSearchParams(formData))
 			});
 			const body = await response.json().catch(() => ({}));
 
