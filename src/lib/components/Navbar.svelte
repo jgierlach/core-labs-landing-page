@@ -78,11 +78,11 @@
 
 <header class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
 	<div
-		class="mx-auto flex h-14 max-w-7xl items-center justify-between rounded-full border border-white/10 bg-background/75 pr-2 pl-3 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:pl-4"
+		class="bg-background/75 mx-auto flex h-14 max-w-7xl items-center justify-between rounded-full border border-white/10 pr-2 pl-3 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:pl-4"
 	>
 		<a href="/" class="logo-app-icon group flex items-center gap-2.5" aria-label="Core Labs home">
 			<div
-				class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-blue to-brand-violet"
+				class="from-brand-blue to-brand-violet relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br"
 			>
 				<span class="text-base font-bold tracking-tight text-white">CL</span>
 			</div>
@@ -103,7 +103,7 @@
 						Services
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
-							class="h-4 w-4 text-lilac transition-transform {servicesOpen ? 'rotate-180' : ''}"
+							class="text-lilac h-4 w-4 transition-transform {servicesOpen ? 'rotate-180' : ''}"
 							fill="none"
 							viewBox="0 0 24 24"
 							stroke="currentColor"
@@ -115,7 +115,7 @@
 					</button>
 					{#if servicesOpen}
 						<div
-							class="absolute top-full left-0 mt-3 w-56 rounded-2xl border border-white/10 bg-surface-raised p-2 shadow-2xl"
+							class="bg-surface-raised absolute top-full left-0 mt-3 w-56 rounded-2xl border border-white/10 p-2 shadow-2xl"
 						>
 							<a
 								href="/#intake-form"
@@ -181,13 +181,13 @@
 		<div class="flex items-center gap-2">
 			<a
 				href="/contact"
-				class="hidden rounded-full bg-white px-4 py-2.5 font-mono text-xs tracking-wider text-background uppercase transition-colors hover:bg-white/85 lg:inline-flex"
+				class="text-background hidden rounded-full bg-white px-4 py-2.5 font-mono text-xs tracking-wider uppercase transition-colors hover:bg-white/85 lg:inline-flex"
 			>
 				Book a call
 			</a>
 			<a
 				href="/#intake-form"
-				class="nav-cta-gradient items-center rounded-full px-4 py-2.5 font-mono text-xs tracking-wider text-white uppercase shadow-lg transition-shadow hover:shadow-brand-violet/40 {mobileMenuOpen
+				class="nav-cta-gradient hover:shadow-brand-violet/40 items-center rounded-full px-4 py-2.5 font-mono text-xs tracking-wider text-white uppercase shadow-lg transition-shadow {mobileMenuOpen
 					? 'hidden md:inline-flex'
 					: 'inline-flex'}"
 			>
@@ -238,12 +238,26 @@
 				</a>
 			</li>
 			<li class="mobile-nav-item" style="--delay: 1">
-				<a href="/#intake-form" class="mobile-nav-link" onclick={() => (mobileMenuOpen = false)} tabindex={mobileMenuOpen ? 0 : -1}>
+				<a
+					href="/#intake-form"
+					class="mobile-nav-link"
+					onclick={() => (mobileMenuOpen = false)}
+					tabindex={mobileMenuOpen ? 0 : -1}
+				>
 					Services
 				</a>
 			</li>
 			<li class="mobile-nav-item" style="--delay: 2">
-				<a href="/#recent-work" class="mobile-nav-link {isSectionActive('recent-work') ? 'active' : ''}" aria-current={isSectionActive('recent-work') ? 'location' : undefined} onclick={() => { activeSection = 'recent-work'; mobileMenuOpen = false; }} tabindex={mobileMenuOpen ? 0 : -1}>
+				<a
+					href="/#recent-work"
+					class="mobile-nav-link {isSectionActive('recent-work') ? 'active' : ''}"
+					aria-current={isSectionActive('recent-work') ? 'location' : undefined}
+					onclick={() => {
+						activeSection = 'recent-work';
+						mobileMenuOpen = false;
+					}}
+					tabindex={mobileMenuOpen ? 0 : -1}
+				>
 					Our work
 				</a>
 			</li>
@@ -255,7 +269,12 @@
 			</li>
 			-->
 			<li class="mobile-nav-item" style="--delay: 3">
-				<a href="/website-redesign" class="mobile-nav-link {isActive('/website-redesign') ? 'active' : ''}" onclick={() => (mobileMenuOpen = false)} tabindex={mobileMenuOpen ? 0 : -1}>
+				<a
+					href="/website-redesign"
+					class="mobile-nav-link {isActive('/website-redesign') ? 'active' : ''}"
+					onclick={() => (mobileMenuOpen = false)}
+					tabindex={mobileMenuOpen ? 0 : -1}
+				>
 					Free redesign
 				</a>
 			</li>
@@ -279,7 +298,9 @@
 				tabindex={mobileMenuOpen ? 0 : -1}
 			>
 				Get started
-				<span class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand-violet">
+				<span
+					class="text-brand-violet flex h-10 w-10 items-center justify-center rounded-full bg-white"
+				>
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
 						class="h-4 w-4"

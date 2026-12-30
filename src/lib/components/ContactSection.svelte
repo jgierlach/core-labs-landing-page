@@ -24,6 +24,7 @@
 		}
 		return '';
 	}
+	// eslint-disable-next-line no-unused-vars -- kept from the old fetch submit; the form now posts to its hosted form
 	async function submitContactForm(event) {
 		event.preventDefault();
 		errorMessage = '';
@@ -65,10 +66,12 @@
 <section id="contact" class="contact-gradient relative py-20 sm:py-32">
 	<div class="container mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="mx-auto max-w-2xl text-center">
-			<h2 class="contact-heading text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+			<h2
+				class="contact-heading text-3xl font-bold tracking-tight text-balance text-white sm:text-4xl lg:text-5xl"
+			>
 				Let's build your custom platform
 			</h2>
-			<p class="mt-4 text-pretty text-lg text-white/70">
+			<p class="mt-4 text-lg text-pretty text-white/70">
 				Tell us a bit about your needs and we'll get back to you as soon as we can.
 			</p>
 		</div>
@@ -95,14 +98,12 @@
 			>
 				<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
 					<div class="sm:col-span-1">
-						<label for="name" class="mb-2 block text-sm font-medium text-white"
-							>Full name</label
-						>
+						<label for="name" class="mb-2 block text-sm font-medium text-white">Full name</label>
 						<input
 							id="name"
 							name="name"
 							type="text"
-							class="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/40 outline-none transition focus:border-[#7433ff] focus:ring-1 focus:ring-[#7433ff]"
+							class="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white transition outline-none placeholder:text-white/40 focus:border-[#7433ff] focus:ring-1 focus:ring-[#7433ff]"
 							placeholder="Jane Doe"
 							bind:value={name}
 							autocomplete="name"
@@ -115,7 +116,7 @@
 							id="email"
 							name="email"
 							type="email"
-							class="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/40 outline-none transition focus:border-[#7433ff] focus:ring-1 focus:ring-[#7433ff]"
+							class="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white transition outline-none placeholder:text-white/40 focus:border-[#7433ff] focus:ring-1 focus:ring-[#7433ff]"
 							placeholder="you@company.com"
 							bind:value={email}
 							autocomplete="email"
@@ -130,7 +131,7 @@
 							id="message"
 							name="message"
 							rows="6"
-							class="w-full resize-y rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/40 outline-none transition focus:border-[#7433ff] focus:ring-1 focus:ring-[#7433ff]"
+							class="w-full resize-y rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white transition outline-none placeholder:text-white/40 focus:border-[#7433ff] focus:ring-1 focus:ring-[#7433ff]"
 							placeholder="Share a short description of your project, goals, and timeline."
 							bind:value={message}
 							required
@@ -160,7 +161,11 @@
 								stroke="currentColor"
 								stroke-width="2"
 							>
-								<path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									d="M7 17L17 7M17 7H7M17 7v10"
+								/>
 							</svg>
 						</span>
 					</button>
@@ -180,8 +185,7 @@
 				rgba(51, 79, 255, 0.08) 40%,
 				transparent 70%
 			),
-			/* Dark base gradient */
-			linear-gradient(180deg, #0a0f2a 0%, #0d0a1f 50%, #1a1035 100%);
+			/* Dark base gradient */ linear-gradient(180deg, #0a0f2a 0%, #0d0a1f 50%, #1a1035 100%);
 	}
 
 	.contact-heading {

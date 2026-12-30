@@ -1,9 +1,3 @@
-<script>
-	import { page } from '$app/stores';
-
-	let submissionId = $derived($page.url.searchParams.get('sid'));
-</script>
-
 <section class="bg-base-200 flex min-h-[60vh] items-center justify-center px-4 py-16">
 	<div class="w-full max-w-xl text-center">
 		<div

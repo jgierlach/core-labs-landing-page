@@ -104,39 +104,43 @@ export function scramble(node, options = {}) {
 	const finalText = node.textContent ?? '';
 	let frame = 0;
 
-	const io = onceVisible(node, () => {
-		const chars = [...finalText].map((ch) => {
-			const span = document.createElement('span');
-			span.textContent = ch;
-			return { ch, span };
-		});
-		node.replaceChildren(...chars.map((c) => c.span));
-		const start = performance.now();
-		const n = chars.length;
-
-		/** @param {number} now */
-		function tick(now) {
-			const t = now - start;
-			let done = true;
-			chars.forEach(({ ch, span }, i) => {
-				const settleAt = duration * 0.25 + (duration * 0.75 * i) / Math.max(n, 1);
-				if (ch === ' ' || t >= settleAt) {
-					span.textContent = ch;
-					span.className = '';
-				} else {
-					done = false;
-					span.textContent = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-					span.className = 'text-lilac';
-				}
+	const io = onceVisible(
+		node,
+		() => {
+			const chars = [...finalText].map((ch) => {
+				const span = document.createElement('span');
+				span.textContent = ch;
+				return { ch, span };
 			});
-			if (done) {
-				node.textContent = finalText;
-			} else {
-				frame = requestAnimationFrame(tick);
+			node.replaceChildren(...chars.map((c) => c.span));
+			const start = performance.now();
+			const n = chars.length;
+
+			/** @param {number} now */
+			function tick(now) {
+				const t = now - start;
+				let done = true;
+				chars.forEach(({ ch, span }, i) => {
+					const settleAt = duration * 0.25 + (duration * 0.75 * i) / Math.max(n, 1);
+					if (ch === ' ' || t >= settleAt) {
+						span.textContent = ch;
+						span.className = '';
+					} else {
+						done = false;
+						span.textContent = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+						span.className = 'text-lilac';
+					}
+				});
+				if (done) {
+					node.textContent = finalText;
+				} else {
+					frame = requestAnimationFrame(tick);
+				}
 			}
-		}
-		frame = requestAnimationFrame(tick);
-	}, 0.5);
+			frame = requestAnimationFrame(tick);
+		},
+		0.5
+	);
 
 	return {
 		destroy() {
@@ -162,18 +166,22 @@ export function countUp(node, options = {}) {
 	const duration = options.duration ?? 1400;
 	let frame = 0;
 
-	const io = onceVisible(node, () => {
-		const start = performance.now();
-		/** @param {number} now */
-		function tick(now) {
-			const p = Math.min((now - start) / duration, 1);
-			const eased = 1 - Math.pow(2, -10 * p); // easeOutExpo
-			node.textContent = `${p === 1 ? target : Math.round(target * eased)}${suffix}`;
-			if (p < 1) frame = requestAnimationFrame(tick);
-		}
-		node.textContent = `0${suffix}`;
-		frame = requestAnimationFrame(tick);
-	}, 0.6);
+	const io = onceVisible(
+		node,
+		() => {
+			const start = performance.now();
+			/** @param {number} now */
+			function tick(now) {
+				const p = Math.min((now - start) / duration, 1);
+				const eased = 1 - Math.pow(2, -10 * p); // easeOutExpo
+				node.textContent = `${p === 1 ? target : Math.round(target * eased)}${suffix}`;
+				if (p < 1) frame = requestAnimationFrame(tick);
+			}
+			node.textContent = `0${suffix}`;
+			frame = requestAnimationFrame(tick);
+		},
+		0.6
+	);
 
 	return {
 		destroy() {

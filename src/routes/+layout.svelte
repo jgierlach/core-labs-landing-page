@@ -26,7 +26,7 @@
 
 <a
 	href="#main-content"
-	class="sr-only z-[60] rounded-full bg-white px-4 py-2 text-background focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+	class="text-background sr-only z-[60] rounded-full bg-white px-4 py-2 focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
 	>Skip to content</a
 >
 <Navbar />

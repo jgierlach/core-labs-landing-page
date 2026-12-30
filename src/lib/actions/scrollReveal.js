@@ -13,12 +13,7 @@
  * @param {number} [options.staggerDelay=100] - Delay between staggered items in ms
  */
 export function scrollReveal(node, options = {}) {
-	const {
-		threshold = 0.15,
-		delay = 0,
-		stagger = false,
-		staggerDelay = 100
-	} = options;
+	const { threshold = 0.15, delay = 0, stagger = false, staggerDelay = 100 } = options;
 
 	// Apply initial hidden state
 	if (stagger) {
@@ -65,7 +60,7 @@ export function scrollReveal(node, options = {}) {
 		destroy() {
 			observer.disconnect();
 		},
-		update(newOptions) {
+		update() {
 			// Handle dynamic option updates if needed
 		}
 	};

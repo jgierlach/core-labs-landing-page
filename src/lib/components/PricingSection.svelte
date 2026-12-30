@@ -1,17 +1,9 @@
 <!-- PricingSection.svelte -->
-<script lang="ts">
+<script>
 	import { scrollReveal } from '$lib/actions/scrollReveal.js';
 
-	type Plan = {
-		name: string;
-		price: string;
-		description: string;
-		features: string[];
-		cta: string;
-		popular: boolean;
-	};
-
-	export let plans: Plan[] = [
+	/** @type {Array<{ name: string, price: string, description: string, features: string[], cta: string, popular: boolean }>} */
+	export let plans = [
 		{
 			name: 'Custom Build',
 			price: 'From $25K',
@@ -131,7 +123,7 @@
 				transparent 70%
 			),
 			/* Dark base gradient */
-				linear-gradient(109deg, #0a0f2a 0%, #0d0a1f 30%, #150d2a 60%, #1a1035 100%);
+			linear-gradient(109deg, #0a0f2a 0%, #0d0a1f 30%, #150d2a 60%, #1a1035 100%);
 	}
 
 	.pricing-heading {

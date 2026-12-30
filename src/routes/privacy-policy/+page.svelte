@@ -1,5 +1,5 @@
 <script>
-	import { scrollReveal, pageLoad } from '$lib/actions/scrollReveal.js';
+	import { pageLoad } from '$lib/actions/scrollReveal.js';
 </script>
 
 <svelte:head>
@@ -35,7 +35,10 @@
 <section class="content-gradient relative py-16 sm:py-20">
 	<div class="container mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="mx-auto max-w-4xl">
-			<article class="prose prose-invert prose-lg prose-legal max-w-none" use:pageLoad={{ delay: 150 }}>
+			<article
+				class="prose prose-invert prose-lg prose-legal max-w-none"
+				use:pageLoad={{ delay: 150 }}
+			>
 				<!-- Introduction -->
 				<section class="legal-section">
 					<h2>Introduction</h2>
@@ -81,7 +84,9 @@
 					</ul>
 
 					<h3>Information Collected Automatically</h3>
-					<p>When you visit our website, we may automatically collect certain information, including:</p>
+					<p>
+						When you visit our website, we may automatically collect certain information, including:
+					</p>
 					<ul>
 						<li>
 							<strong>Device Information:</strong> Browser type, operating system, device identifiers
@@ -146,8 +151,7 @@
 				<section class="legal-section">
 					<h2>SMS/Text Messaging</h2>
 					<p>
-						If you opt in to receive SMS messages from Core Labs Digital, the following terms
-						apply:
+						If you opt in to receive SMS messages from Core Labs Digital, the following terms apply:
 					</p>
 					<ul>
 						<li>
@@ -218,7 +222,9 @@
 						<li>
 							<strong>Meta (Facebook/Instagram):</strong> For advertising and analytics via Meta Pixel
 						</li>
-						<li><strong>Analytics Providers:</strong> To analyze website traffic and user behavior</li>
+						<li>
+							<strong>Analytics Providers:</strong> To analyze website traffic and user behavior
+						</li>
 						<li>
 							<strong>Communication Tools:</strong> To facilitate email and SMS communications
 						</li>
@@ -277,9 +283,9 @@
 					</ul>
 					<p>To exercise these rights, please contact us using the information provided below.</p>
 					<p>
-						<strong>California Residents:</strong> Under the California Consumer Privacy Act (CCPA),
-						you have additional rights regarding your personal information. Contact us to learn more
-						about exercising your CCPA rights.
+						<strong>California Residents:</strong> Under the California Consumer Privacy Act (CCPA), you
+						have additional rights regarding your personal information. Contact us to learn more about
+						exercising your CCPA rights.
 					</p>
 				</section>
 

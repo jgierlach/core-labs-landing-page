@@ -11,7 +11,7 @@ How do you reliably vet and hire great people? And once you do, how do you keep 
 
 You're up against fierce competition, with many of your large competitors able to offer better salaries and benefits packages than you can.
 
-Let's start with the first challenge. 
+Let's start with the first challenge.
 
 ### How do you reliably vet and hire great people?
 

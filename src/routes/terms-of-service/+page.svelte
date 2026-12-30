@@ -1,5 +1,5 @@
 <script>
-	import { scrollReveal, pageLoad } from '$lib/actions/scrollReveal.js';
+	import { pageLoad } from '$lib/actions/scrollReveal.js';
 </script>
 
 <svelte:head>
@@ -35,14 +35,17 @@
 <section class="content-gradient relative py-16 sm:py-20">
 	<div class="container mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="mx-auto max-w-4xl">
-			<article class="prose prose-invert prose-lg prose-legal max-w-none" use:pageLoad={{ delay: 150 }}>
+			<article
+				class="prose prose-invert prose-lg prose-legal max-w-none"
+				use:pageLoad={{ delay: 150 }}
+			>
 				<!-- Section 1 -->
 				<section class="legal-section">
 					<h2>1. Acceptance of Terms</h2>
 					<p>
 						By accessing or using the website at https://www.corelabs.digital ("Website") or
-						engaging our services, you agree to be bound by these Terms of Service ("Terms"). If
-						you do not agree to these Terms, please do not use our Website or services.
+						engaging our services, you agree to be bound by these Terms of Service ("Terms"). If you
+						do not agree to these Terms, please do not use our Website or services.
 					</p>
 					<p>
 						Core Labs Digital ("Company," "we," "us," or "our") provides custom software
@@ -114,8 +117,8 @@
 					<p>
 						All content on our Website, including text, graphics, logos, images, and software, is
 						the property of Core Labs Digital or its licensors and is protected by intellectual
-						property laws. You may not reproduce, distribute, or create derivative works without
-						our express written consent.
+						property laws. You may not reproduce, distribute, or create derivative works without our
+						express written consent.
 					</p>
 
 					<h3>Client Intellectual Property</h3>
@@ -143,18 +146,18 @@
 
 					<h3>Opt-In and Consent</h3>
 					<p>
-						By providing your mobile phone number and agreeing to receive text messages, you
-						consent to receive SMS communications from Core Labs Digital. Consent is not required
-						as a condition of purchasing any goods or services.
+						By providing your mobile phone number and agreeing to receive text messages, you consent
+						to receive SMS communications from Core Labs Digital. Consent is not required as a
+						condition of purchasing any goods or services.
 					</p>
 
 					<h3>Cancellation/Opt-Out</h3>
 					<p>
 						You can cancel the SMS service at any time. Simply text <strong>"STOP"</strong> to our number.
-						After you send the SMS message "STOP" to us, we will send you an SMS message to confirm
-						that you have been unsubscribed. After this, you will no longer receive SMS messages from
-						us. If you want to join again, just sign up as you did the first time and we will start
-						sending SMS messages to you again.
+						After you send the SMS message "STOP" to us, we will send you an SMS message to confirm that
+						you have been unsubscribed. After this, you will no longer receive SMS messages from us. If
+						you want to join again, just sign up as you did the first time and we will start sending SMS
+						messages to you again.
 					</p>
 
 					<h3>Help</h3>
@@ -175,8 +178,8 @@
 					<p>
 						Message frequency varies based on your interactions with Core Labs Digital. As always,
 						message and data rates may apply for any messages sent to you from us and to us from
-						you. If you have any questions about your text plan or data plan, it is best to
-						contact your wireless provider.
+						you. If you have any questions about your text plan or data plan, it is best to contact
+						your wireless provider.
 					</p>
 
 					<h3>Privacy</h3>
@@ -233,8 +236,8 @@
 					<ul>
 						<li>We do not guarantee specific business results from our services</li>
 						<li>
-							We are not responsible for third-party services, platforms, or integrations beyond
-							our control
+							We are not responsible for third-party services, platforms, or integrations beyond our
+							control
 						</li>
 						<li>Timelines are estimates and may be affected by factors outside our control</li>
 					</ul>
@@ -246,8 +249,8 @@
 					<p>
 						To the maximum extent permitted by law, Core Labs Digital and its officers, directors,
 						employees, and agents shall not be liable for any indirect, incidental, special,
-						consequential, or punitive damages arising out of or related to your use of our
-						Website or services.
+						consequential, or punitive damages arising out of or related to your use of our Website
+						or services.
 					</p>
 					<p>
 						Our total liability for any claims arising from these Terms or our services shall not
@@ -276,8 +279,8 @@
 					<h2>11. Third-Party Links and Services</h2>
 					<p>
 						Our Website may contain links to third-party websites or services. We are not
-						responsible for the content, privacy practices, or terms of any third-party sites.
-						Your use of third-party services is at your own risk.
+						responsible for the content, privacy practices, or terms of any third-party sites. Your
+						use of third-party services is at your own risk.
 					</p>
 				</section>
 
@@ -295,14 +298,13 @@
 				<section class="legal-section">
 					<h2>13. Governing Law and Dispute Resolution</h2>
 					<p>
-						These Terms shall be governed by and construed in accordance with the laws of the
-						State of California, without regard to its conflict of law provisions.
+						These Terms shall be governed by and construed in accordance with the laws of the State
+						of California, without regard to its conflict of law provisions.
 					</p>
 					<p>
 						Any disputes arising from these Terms or our services shall be resolved through
-						good-faith negotiation. If negotiation fails, disputes shall be resolved through
-						binding arbitration in accordance with the rules of the American Arbitration
-						Association.
+						good-faith negotiation. If negotiation fails, disputes shall be resolved through binding
+						arbitration in accordance with the rules of the American Arbitration Association.
 					</p>
 				</section>
 
@@ -310,9 +312,9 @@
 				<section class="legal-section">
 					<h2>14. Modifications to Terms</h2>
 					<p>
-						We may modify these Terms at any time by posting the revised Terms on our Website.
-						Your continued use of our Website or services after any changes indicates your
-						acceptance of the new Terms.
+						We may modify these Terms at any time by posting the revised Terms on our Website. Your
+						continued use of our Website or services after any changes indicates your acceptance of
+						the new Terms.
 					</p>
 				</section>
 
@@ -320,9 +322,9 @@
 				<section class="legal-section">
 					<h2>15. Severability</h2>
 					<p>
-						If any provision of these Terms is found to be unenforceable or invalid, that
-						provision shall be limited or eliminated to the minimum extent necessary, and the
-						remaining provisions shall remain in full force and effect.
+						If any provision of these Terms is found to be unenforceable or invalid, that provision
+						shall be limited or eliminated to the minimum extent necessary, and the remaining
+						provisions shall remain in full force and effect.
 					</p>
 				</section>
 
@@ -331,8 +333,8 @@
 					<h2>16. Entire Agreement</h2>
 					<p>
 						These Terms, together with our Privacy Policy and any project-specific agreements,
-						constitute the entire agreement between you and Core Labs Digital regarding your use
-						of our Website and services.
+						constitute the entire agreement between you and Core Labs Digital regarding your use of
+						our Website and services.
 					</p>
 				</section>
 
@@ -351,8 +353,8 @@
 				<section class="legal-section mt-12 border-t border-white/10 pt-8">
 					<p class="text-sm text-white/50 italic">
 						These Terms of Service were created to comply with applicable laws and industry
-						standards, including requirements for A2P 10DLC SMS messaging compliance as specified
-						by CTIA guidelines and carrier requirements.
+						standards, including requirements for A2P 10DLC SMS messaging compliance as specified by
+						CTIA guidelines and carrier requirements.
 					</p>
 				</section>
 			</article>

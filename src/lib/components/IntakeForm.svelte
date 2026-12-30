@@ -58,7 +58,7 @@
 	// Lazy-load hCaptcha script
 	function loadHcaptchaScript() {
 		if (hcaptchaLoaded || typeof window === 'undefined') return;
-		
+
 		// Check if already loaded
 		if (window.hcaptcha) {
 			hcaptchaLoaded = true;
@@ -81,7 +81,11 @@
 		let checkInterval;
 
 		const renderCaptcha = () => {
-			if (hcaptchaContainer && typeof window !== 'undefined' && typeof window.hcaptcha !== 'undefined') {
+			if (
+				hcaptchaContainer &&
+				typeof window !== 'undefined' &&
+				typeof window.hcaptcha !== 'undefined'
+			) {
 				// Already rendered successfully
 				if (hcaptchaWidgetId !== null) {
 					return true;
@@ -111,7 +115,7 @@
 					if (entry.isIntersecting) {
 						loadHcaptchaScript();
 						observer.disconnect();
-						
+
 						// Start polling for hCaptcha to be ready
 						checkInterval = setInterval(() => {
 							if (renderCaptcha()) {
@@ -167,7 +171,11 @@
 			event.preventDefault();
 			errorMessage = validation;
 			// Reset hCaptcha if validation failed due to captcha
-			if (typeof window !== 'undefined' && typeof window.hcaptcha !== 'undefined' && hcaptchaWidgetId !== null) {
+			if (
+				typeof window !== 'undefined' &&
+				typeof window.hcaptcha !== 'undefined' &&
+				hcaptchaWidgetId !== null
+			) {
 				window.hcaptcha.reset(hcaptchaWidgetId);
 			}
 			return;
@@ -177,7 +185,7 @@
 		isSubmitting = true;
 	}
 
-	function handleClickOutside(event) {
+	function handleClickOutside() {
 		if (showCountryDropdown) {
 			showCountryDropdown = false;
 		}
@@ -212,19 +220,19 @@
 					method="POST"
 					onsubmit={handleSubmit}
 				>
-				<!-- Honeypot field for spam protection -->
-				<input
-					type="text"
-					name="website"
-					aria-hidden="true"
-					aria-label="Leave this field empty"
-					style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"
-					tabindex="-1"
-					autocomplete="off"
-				/>
+					<!-- Honeypot field for spam protection -->
+					<input
+						type="text"
+						name="website"
+						aria-hidden="true"
+						aria-label="Leave this field empty"
+						style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"
+						tabindex="-1"
+						autocomplete="off"
+					/>
 
-				<!-- UTM source for deal tracking -->
-				<input type="hidden" name="utm_source" value={utmSource} />
+					<!-- UTM source for deal tracking -->
+					<input type="hidden" name="utm_source" value={utmSource} />
 
 					{#if errorMessage}
 						<div class="mb-6 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-600">
@@ -400,11 +408,15 @@
 						<button
 							type="submit"
 							disabled={isSubmitting}
-							class="submit-button btn-animate group inline-flex items-center gap-3 rounded-full py-3 pr-3 pl-6 text-base font-medium text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-60 {isSubmitting ? 'btn-loading' : ''}"
+							class="submit-button btn-animate group inline-flex items-center gap-3 rounded-full py-3 pr-3 pl-6 text-base font-medium text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-60 {isSubmitting
+								? 'btn-loading'
+								: ''}"
 						>
 							<span class={isSubmitting ? 'opacity-0' : ''}>Send</span>
 							<span
-								class="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-white/20 {isSubmitting ? 'opacity-0' : ''}"
+								class="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-white/20 {isSubmitting
+									? 'opacity-0'
+									: ''}"
 							>
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
