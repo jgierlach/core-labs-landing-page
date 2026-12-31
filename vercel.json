@@ -1,0 +1,17 @@
+{
+	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"rewrites": [
+		{
+			"source": "/cl/static/:path(.*)",
+			"destination": "https://us-assets.i.posthog.com/static/:path"
+		},
+		{
+			"source": "/cl/array/:path(.*)",
+			"destination": "https://us-assets.i.posthog.com/array/:path"
+		},
+		{
+			"source": "/cl/:path(.*)",
+			"destination": "https://us.i.posthog.com/:path"
+		}
+	]
+}
