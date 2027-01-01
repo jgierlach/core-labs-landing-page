@@ -17,6 +17,13 @@
 	// arrived so a form they submit can say so. See $lib/attribution.js.
 	onMount(captureAttribution);
 
+	// Core Labs analytics: a hosted form's success or error page (/f/...) is not
+	// counted, because its visitor came from a client's form. If they move on to
+	// one of this site's own pages, they are counted from there. See app.html.
+	afterNavigate(({ to }) => {
+		if (to && !to.url.pathname.startsWith('/f/')) window.coreLabsAnalytics?.start();
+	});
+
 	let { children } = $props();
 
 	$effect(() => {
